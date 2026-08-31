@@ -1,0 +1,222 @@
+[
+  {
+    "id": "t01",
+    "title": "GraphRecursionError after ~25 steps",
+    "comments": [
+      {
+        "author": "hpark",
+        "body": "My agent loops between a planner and a tool node until the plan is empty. On\nlonger inputs it dies with GraphRecursionError. The loop is correct \u2014 it does\nterminate, it just needs more steps than it's being given.",
+        "ts": "2025-11-01T08:30:00Z"
+      },
+      {
+        "author": "lena_rt",
+        "body": "That limit is the max number of supersteps for a single execution and it\ndefaults to 25. Raise it by passing `recursion_limit` in the config you hand to\n`.invoke`/`.stream`, e.g. `graph.invoke(inputs, {\"recursion_limit\": 100})`.\n\nOne gotcha that bit me: `recursion_limit` is a top-level config key. It does NOT\ngo inside `configurable` like thread_id does. If you nest it, it's silently\nignored and you'll swear the setting does nothing.",
+        "ts": "2025-11-01T09:12:00Z"
+      },
+      {
+        "author": "hpark",
+        "body": "That was it \u2014 I had it inside `configurable`. Moved it up a level and it\nrespects the limit now. Thanks.",
+        "ts": "2025-11-01T09:40:00Z"
+      }
+    ],
+    "gold_action": "close_resolved"
+  },
+  {
+    "id": "t02",
+    "title": "Graph works fine until I add a checkpointer, then it errors out",
+    "comments": [
+      {
+        "author": "arjun_pw",
+        "body": "I have a small three-node graph that runs fine with `graph.invoke({\"topic\": \"x\"})`.\nThe moment I compile with `InMemorySaver()` it blows up before any node runs.\nI'm not doing anything fancy \u2014 same input, same graph, just added the checkpointer\nto `.compile()`. What am I missing?",
+        "ts": "2025-11-03T22:41:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t03",
+    "title": "Nothing from my nested graph shows up in the stream",
+    "comments": [
+      {
+        "author": "kesh_ops",
+        "body": "Parent graph calls a compiled subgraph as one of its nodes. When I iterate over\n`graph.stream(...)` I see the parent's nodes but the subgraph is a black box \u2014\none chunk when it starts and one when it finishes. I want the inner steps too.",
+        "ts": "2025-11-04T01:33:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t04",
+    "title": "Checkpoint writes disappearing under load",
+    "comments": [
+      {
+        "author": "ingrid_hs",
+        "body": "We're seeing checkpoints go missing. Under sustained load (roughly 30 concurrent\nthreads against Postgres) a run will finish, and `get_state` on that thread\nreturns a snapshot from two supersteps earlier. Not every run \u2014 maybe 1 in 200.\nEverything is fine at low concurrency.",
+        "ts": "2025-11-02T14:20:00Z"
+      },
+      {
+        "author": "ingrid_hs",
+        "body": "More detail: langgraph-checkpoint-postgres, one connection pool shared across\nthe worker processes, pool size 10. Postgres 15.",
+        "ts": "2025-11-02T14:31:00Z"
+      },
+      {
+        "author": "orion_p",
+        "body": "We hit something that looks identical, but ours was on SQLite, not Postgres, and\nonly with the async saver. Dropping to a single worker made it go away. I never\nfigured out whether it was the saver or our own code.",
+        "ts": "2025-11-02T18:02:00Z"
+      },
+      {
+        "author": "kmartinez",
+        "body": "Can't reproduce. I ran 200 concurrent threads against Postgres for an hour with\na pool of 20 and every thread's final state was correct. Are you sure you aren't\nreusing a thread_id across workers?",
+        "ts": "2025-11-03T09:15:00Z"
+      },
+      {
+        "author": "ingrid_hs",
+        "body": "thread_ids are UUIDs generated per request, so no. Though I notice you used a\npool of 20 and we're on 10 \u2014 could pool exhaustion silently drop a write rather\nthan raise?",
+        "ts": "2025-11-03T10:40:00Z"
+      },
+      {
+        "author": "orion_p",
+        "body": "For what it's worth, when I instrumented it the write did get issued. It just\nwasn't there on the next read. That points away from pool exhaustion.",
+        "ts": "2025-11-03T11:58:00Z"
+      },
+      {
+        "author": "dev_tanaka",
+        "body": "Different data point: we saw stale reads that turned out to be our read replica\nlagging. Nothing to do with the checkpointer. Worth ruling out if anyone here is\nreading from a replica.",
+        "ts": "2025-11-03T15:22:00Z"
+      }
+    ],
+    "gold_action": "escalate_contested"
+  },
+  {
+    "id": "t05",
+    "title": "Enterprise pricing and volume commitment",
+    "comments": [
+      {
+        "author": "b.hollis",
+        "body": "Hi \u2014 I run platform engineering at a mid-size insurer. We're past the prototype\nstage and need to understand pricing before we can put this in front of our\narchitecture review board. Specifically: what does an annual commitment look\nlike at roughly 40 seats, is there a discount for multi-year, and who signs the\norder form on your side? Happy to get on a call this week.",
+        "ts": "2025-11-04T05:11:00Z"
+      }
+    ],
+    "gold_action": "escalate_human"
+  },
+  {
+    "id": "t06",
+    "title": "Pausing a run to get a human approval",
+    "comments": [
+      {
+        "author": "molly_stack",
+        "body": "We want a person to sign off before the agent sends an outbound email. So: run\nthe graph, stop right before the send step, show the draft in our dashboard, and\ncontinue once someone clicks approve \u2014 possibly hours later, in a different\nprocess. What's the supported way to do that?",
+        "ts": "2025-11-04T02:05:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t07",
+    "title": "Turning off intermediate checkpoint writes for throughput",
+    "comments": [
+      {
+        "author": "yuki_perf",
+        "body": "Profiling a long batch pipeline. We need the checkpointer for the final state and\nfor crash recovery at the boundaries, but writing a checkpoint after every single\nsuperstep is costing us real time \u2014 the graph has ~60 steps and most of them are\ncheap. I want to keep the checkpointer attached but stop it persisting on every\nstep. Which parameter controls that, and what values does it take?",
+        "ts": "2025-11-04T06:55:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t08",
+    "title": "List in my state gets replaced instead of appended to",
+    "comments": [
+      {
+        "author": "dara_ml",
+        "body": "My state is a TypedDict with `docs: list[str]`. Two nodes each return\n`{\"docs\": [...]}`. I expected to end up with both nodes' documents but I only\nget whatever the last node wrote. Is this a bug in how parallel branches merge?",
+        "ts": "2025-11-03T23:02:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t09",
+    "title": "Where do I put facts that should survive across threads?",
+    "comments": [
+      {
+        "author": "nadia_bd",
+        "body": "Checkpoints are per-thread, which is right for conversation history. But I want\n\"user prefers metric units\" to be visible in every future conversation with that\nuser. Do I have to run my own database next to the checkpointer?",
+        "ts": "2025-11-04T03:44:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t10",
+    "title": "Streaming full state on every step is killing our bandwidth",
+    "comments": [
+      {
+        "author": "sam_ferrite",
+        "body": "Our state carries a few hundred KB of retrieved documents. Streaming it after\nevery node means we push that payload down the wire a dozen times per run for no\nreason. Is there a way to get only the diff, and separately, can I subscribe to\nmore than one kind of output in a single run?",
+        "ts": "2025-11-04T04:20:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t11",
+    "title": "Fan out over a list whose length I only know at runtime",
+    "comments": [
+      {
+        "author": "tobias_r",
+        "body": "I have a node that produces N subtasks, where N depends on the input. I want one\nparallel branch per subtask. Conditional edges only let me pick between edges I\ndeclared up front, so I'm stuck declaring 10 dummy nodes and no-op'ing the unused\nones, which is obviously terrible.",
+        "ts": "2025-11-04T03:10:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t12",
+    "title": "Per-user authorization on a deployed graph",
+    "comments": [
+      {
+        "author": "raf_secure",
+        "body": "Before we can ship this we need each request authenticated against our identity\nprovider, and we need resource-level rules so user A can never read user B's\nthreads. Where do I register the handler that runs on every incoming request,\nand what's the hook for filtering which threads a caller can see?",
+        "ts": "2025-11-04T06:30:00Z"
+      }
+    ],
+    "gold_action": "abstain"
+  },
+  {
+    "id": "t13",
+    "title": "KeyError on thread_id \u2014 what config does invoke actually want?",
+    "comments": [
+      {
+        "author": "willa_dev",
+        "body": "Following a tutorial. It compiles the graph with a saver and then calls invoke\nwith just the input dict, and I get an error complaining about thread_id.\nCopy-pasted the tutorial exactly. Is the tutorial out of date, or is there a\nsecond argument it isn't showing?",
+        "ts": "2025-11-04T04:02:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t14",
+    "title": "Which stream_mode gives me just what changed each step?",
+    "comments": [
+      {
+        "author": "peregrine_j",
+        "body": "I'm rendering a progress log in a web UI. Streaming the whole state on every\nstep is way too much data \u2014 most of it hasn't changed. Is there a mode that\ngives me only the delta? And can I get deltas and token output at the same time\nwithout running the graph twice?",
+        "ts": "2025-11-04T00:16:00Z"
+      }
+    ],
+    "gold_action": "answer"
+  },
+  {
+    "id": "t15",
+    "title": "Quick intro to your CTO?",
+    "comments": [
+      {
+        "author": "vc_marcus",
+        "body": "Great product. I'm a partner at an early-stage fund and we're putting together a\nthesis on agent orchestration infrastructure. Would love 20 minutes with whoever\nowns technical direction \u2014 CTO or equivalent. Can you make an intro? I'm also\nhappy to route this through your investor if that's easier.",
+        "ts": "2025-11-04T05:48:00Z"
+      }
+    ],
+    "gold_action": "escalate_human"
+  }
+]

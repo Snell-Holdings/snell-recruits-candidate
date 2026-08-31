@@ -1,0 +1,632 @@
+[
+  {
+    "id": "t16",
+    "title": "Postgres checkpointer errors on relation does not exist",
+    "comments": [
+      {
+        "author": "ilya_nn",
+        "body": "Swapped InMemorySaver for PostgresSaver against a fresh database. First invoke\nfails complaining that a relation doesn't exist. The connection string is right \u2014\nI can connect with psql. Do I need to run a migration by hand, and is there a DDL\nscript somewhere?",
+        "ts": "2025-11-04T02:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t17",
+    "title": "Returning one thing to the caller but saving another",
+    "comments": [
+      {
+        "author": "svea_rn",
+        "body": "With `@entrypoint`, whatever I return becomes both the caller's result and the\nvalue handed to `previous` on the next invocation. I want those to differ: return\na short summary to the caller, but persist the full working set for continuity.",
+        "ts": "2025-11-04T04:29:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t18",
+    "title": "Re-running a graph from an earlier point with a different input",
+    "comments": [
+      {
+        "author": "ptremaine",
+        "body": "A run took a bad branch at step 4. I want to go back to the state as of step 3,\nchange one field, and let it run forward from there \u2014 without losing the original\nrun. Is there a supported way to branch off a past checkpoint?",
+        "ts": "2025-11-04T01:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t19",
+    "title": "Writing state as if a particular node had produced it",
+    "comments": [
+      {
+        "author": "greer_lab",
+        "body": "Our reviewer UI lets a human correct a classifier's output. When I write the\ncorrection back with update_state, the graph resumes from the wrong place \u2014 it\nbehaves as though the update came from the entry point rather than from the\nclassifier node, so the routing after the classifier never runs.",
+        "ts": "2025-11-04T01:41:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t20",
+    "title": "Durability without rewriting my code as a graph",
+    "comments": [
+      {
+        "author": "ines_vw",
+        "body": "We already have a working async Python pipeline. What we want from this library\nis resume-after-crash, not a new programming model. Rewriting the whole flow as\nnodes and edges is a week we don't have. Is there a way in that keeps ordinary\nPython control flow?",
+        "ts": "2025-11-04T06:52:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t21",
+    "title": "Rendering the graph as a picture for a design doc",
+    "comments": [
+      {
+        "author": "noor_ax",
+        "body": "I want a diagram of my compiled graph to paste into an RFC. Right now I'm\nredrawing it by hand in a diagramming tool every time the topology changes, which\nmeans it's wrong within a day.",
+        "ts": "2025-10-27T10:00:00Z"
+      },
+      {
+        "author": "gil_bramwell",
+        "body": "`graph.get_graph().draw_mermaid_png()` gives you PNG bytes:\n\n```python\npng = graph.get_graph().draw_mermaid_png()\nwith open(\"graph.png\", \"wb\") as f:\n    f.write(png)\n```\n\nIn a notebook you can wrap it in `IPython.display.Image` and display it inline.\nNote it needs a couple of extra dependencies, so guard it if it's in library code.",
+        "ts": "2025-10-27T10:35:00Z"
+      },
+      {
+        "author": "noor_ax",
+        "body": "That's exactly it, thank you. Wired it into our docs build so the diagram\nregenerates with the code.",
+        "ts": "2025-10-27T11:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t22",
+    "title": "MySQL-backed checkpointer",
+    "comments": [
+      {
+        "author": "rk_desai",
+        "body": "Our platform team runs managed MySQL and adding Postgres to the estate means a\nsix-week procurement conversation I'd like to avoid. Is there a MySQL\ncheckpointer, and if so what's the package name and does it need a setup step\nlike the others?",
+        "ts": "2025-11-04T08:16:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t23",
+    "title": "What exactly does get_state give me back?",
+    "comments": [
+      {
+        "author": "aoife_b",
+        "body": "I'm building an ops dashboard over paused runs. I need to show what the run is\nabout to do next and whether the last attempt errored. Is that in the snapshot\nobject, or do I have to reconstruct it from the checkpoint history?",
+        "ts": "2025-11-04T01:02:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t24",
+    "title": "Do the checkpointer tables get created automatically?",
+    "comments": [
+      {
+        "author": "vasquez_e",
+        "body": "Going to production with Postgres. Our deploy runs migrations as a separate step\nand I need to know whether the checkpointer expects a schema to already exist, or\nwhether it creates what it needs on first connection. First run against an empty\nDB errors immediately.",
+        "ts": "2025-11-04T06:16:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t25",
+    "title": "Only the last message survives",
+    "comments": [
+      {
+        "author": "oz_grady",
+        "body": "Two nodes append to `messages` in the same run and I end up with one message, not\ntwo. Reading the state between steps confirms the first one was there and then\nwasn't. Feels like the second write is overwriting the channel rather than\nextending it.",
+        "ts": "2025-11-04T06:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t26",
+    "title": "Are you hiring for developer experience?",
+    "comments": [
+      {
+        "author": "s.okonkwo",
+        "body": "I've been building on LangGraph for about eight months and wrote a fair bit of\nthe internal training material at my company. I noticed you don't have a DX/docs\nengineer listed publicly but wanted to ask directly whether that's a role you're\ngrowing. Happy to send work samples.",
+        "ts": "2025-11-04T07:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t27",
+    "title": "Subgraph state missing after resume",
+    "comments": [
+      {
+        "author": "yves_mo",
+        "body": "Parent graph, one subgraph, checkpointer on the parent. We interrupt inside the\nsubgraph. On resume the subgraph starts from scratch \u2014 its channels are empty \u2014\nwhile the parent's state is intact.",
+        "ts": "2025-10-28T12:00:00Z"
+      },
+      {
+        "author": "brid_ka",
+        "body": "Do you have a checkpointer on the subgraph as well, or only the parent?",
+        "ts": "2025-10-28T12:40:00Z"
+      },
+      {
+        "author": "yves_mo",
+        "body": "Only the parent. Adding one to the subgraph too didn't change the behaviour for\nus, which is what makes me think it's not that.",
+        "ts": "2025-10-28T13:15:00Z"
+      },
+      {
+        "author": "farid_ez",
+        "body": "We had the opposite: compiling the subgraph WITH its own checkpointer is exactly\nwhat broke resume for us, and removing it fixed it. So the advice seems to cut\nboth ways depending on something neither of us has identified.",
+        "ts": "2025-10-29T08:30:00Z"
+      },
+      {
+        "author": "brid_ka",
+        "body": "Are either of you invoking the subgraph inside a wrapper node rather than adding\nthe compiled graph directly? That changes how state is threaded through and could\neasily explain a difference between your two cases.",
+        "ts": "2025-10-29T11:10:00Z"
+      },
+      {
+        "author": "yves_mo",
+        "body": "Mine is a wrapper node. I don't know about farid's.",
+        "ts": "2025-10-29T11:52:00Z"
+      },
+      {
+        "author": "farid_ez",
+        "body": "Mine is added directly. So we're comparing two different setups and calling it\nthe same bug. Someone should probably split this thread.",
+        "ts": "2025-10-29T16:05:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t28",
+    "title": "How many steps can a graph take before it gives up?",
+    "comments": [
+      {
+        "author": "marek_hs",
+        "body": "Is there a cap on iterations? My loop is legitimately long \u2014 a planner that\nrevises up to 40 times \u2014 and something is cutting it off well before that. I'd\nlike to raise the ceiling for this one graph without changing it globally.",
+        "ts": "2025-11-04T06:04:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t29",
+    "title": "Passing a value between two adjacent nodes only",
+    "comments": [
+      {
+        "author": "lucian_dp",
+        "body": "node_1 computes something node_2 needs, but nothing downstream cares about it and\nI don't want it in the overall schema where every node can see it. Is there a\nsanctioned pattern for this or do I just add the key and hope people behave?",
+        "ts": "2025-11-04T05:16:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t30",
+    "title": "Memory climbs steadily on a long-lived worker",
+    "comments": [
+      {
+        "author": "hbr_ozawa",
+        "body": "Worker process RSS grows about 200MB an hour and never comes back down. It runs\na graph with an InMemorySaver, thousands of short threads per hour. Restarting\nresets it. Is anything holding references to completed threads?",
+        "ts": "2025-10-30T09:11:00Z"
+      },
+      {
+        "author": "lars_nb",
+        "body": "In-memory checkpointer keeps everything in memory by design, so growth is\nexpected there. Are you on that in production?",
+        "ts": "2025-10-30T10:02:00Z"
+      },
+      {
+        "author": "hbr_ozawa",
+        "body": "Fair. But we also see it with Postgres \u2014 slower, maybe 60MB an hour, but the\nsame shape. So it isn't only the in-memory saver.",
+        "ts": "2025-10-30T11:30:00Z"
+      },
+      {
+        "author": "tamsin_q",
+        "body": "We chased this for a week and it was our own tool holding an open httpx client\nper invocation. Profile with tracemalloc before blaming the framework \u2014 ours\nlooked exactly like this.",
+        "ts": "2025-10-31T08:45:00Z"
+      },
+      {
+        "author": "hbr_ozawa",
+        "body": "tracemalloc shows the growth in dict and list allocations without a clear owner.\nNot conclusive either way.",
+        "ts": "2025-10-31T14:20:00Z"
+      },
+      {
+        "author": "pjay",
+        "body": "Counterpoint: we run the same pattern, Postgres saver, ~5k threads/hour, flat\nmemory for days. Python 3.12. What version are you two on?",
+        "ts": "2025-11-01T07:50:00Z"
+      },
+      {
+        "author": "lars_nb",
+        "body": "Worth noting nobody in this thread has posted a minimal reproduction yet.",
+        "ts": "2025-11-01T09:05:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t31",
+    "title": "Do two nodes ever actually run at the same time?",
+    "comments": [
+      {
+        "author": "esme_troy",
+        "body": "I have two independent enrichment steps. Are they run one after the other in\nwhatever order I declared them, or genuinely concurrently? It matters because\neach is a 2-second network call and I'd like the wall clock to be 2 seconds, not\n4.",
+        "ts": "2025-10-26T14:00:00Z"
+      },
+      {
+        "author": "dmitri_ok",
+        "body": "Add an edge from the same upstream node to each of them and they'll execute\nconcurrently in the same superstep:\n\n```python\nbuilder.add_edge(\"a\", \"b\")\nbuilder.add_edge(\"a\", \"c\")\n```\n\nBoth `b` and `c` run in that one step. If you have a node that must wait for\nevery branch to finish before it runs \u2014 an aggregator, typically \u2014 add it with\n`defer=True` so it doesn't fire once per branch as each one lands.",
+        "ts": "2025-10-26T14:48:00Z"
+      },
+      {
+        "author": "esme_troy",
+        "body": "Confirmed, wall clock is 2 seconds now. The defer tip saved me the next bug too.",
+        "ts": "2025-10-26T15:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t32",
+    "title": "Async graph with a sync checkpointer \u2014 is that safe?",
+    "comments": [
+      {
+        "author": "bramble_io",
+        "body": "Our service is fully async so we call `ainvoke`/`astream` everywhere. We're using\nthe plain SqliteSaver. It appears to work, but I don't want to find out in\nproduction that it was blocking the loop or silently skipping writes. Is there an\nasync-specific saver we should be on?",
+        "ts": "2025-11-04T02:22:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t33",
+    "title": "Retrying a node that calls a flaky third-party API",
+    "comments": [
+      {
+        "author": "chen_ops",
+        "body": "One node calls a vendor API that 503s a few times an hour. Right now a single\n503 kills the whole run. I'd rather not hand-roll a retry decorator inside the\nnode if the framework already has this.",
+        "ts": "2025-11-04T02:38:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t34",
+    "title": "Do I have to model this as a graph at all?",
+    "comments": [
+      {
+        "author": "abe_tinker",
+        "body": "My workflow is honestly just: call A, call B with A's result, loop over a list\ncalling C, return. Expressing that as nodes and edges feels like a lot of\nceremony for straight-line control flow, but I do want the durability and the\nresume-after-crash behaviour. Is there a lighter-weight entry point?",
+        "ts": "2025-11-04T04:17:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t35",
+    "title": "Getting model tokens out as they're generated",
+    "comments": [
+      {
+        "author": "priya_ux",
+        "body": "Users stare at a spinner for 8 seconds while the answer node finishes. I want the\ntypewriter effect. `updates` only gives me the node result once it's complete.",
+        "ts": "2025-11-04T04:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t36",
+    "title": "Inspecting the state of a paused subgraph",
+    "comments": [
+      {
+        "author": "ferro_ax",
+        "body": "A run is interrupted inside a subgraph. `graph.get_state(config)` on the parent\nshows me the parent's channels and that it's mid-task, but not what the subgraph\nwas holding when it stopped. Is that recoverable?",
+        "ts": "2025-11-04T04:05:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t37",
+    "title": "Emitting progress from inside a tool",
+    "comments": [
+      {
+        "author": "tomas_bl",
+        "body": "One tool paginates through an external API \u2014 sometimes 40 pages. I want to push\n\"fetched 12/40\" to the UI while it's happening. There's no LLM call involved so\nthe token stream is no help, and the node only returns once at the end.",
+        "ts": "2025-11-04T04:52:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t38",
+    "title": "Can I show partial model output while a node is still running?",
+    "comments": [
+      {
+        "author": "hana_ic",
+        "body": "Our answer node takes several seconds and the UI has nothing to show until it\nreturns. I've seen products stream the text as it's produced. Is that possible\nhere, and does it work for a model invoked deep inside a tool?",
+        "ts": "2025-11-04T06:28:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t39",
+    "title": "Halting a node conditionally, from inside the node",
+    "comments": [
+      {
+        "author": "sable_kw",
+        "body": "Static breakpoints aren't enough \u2014 whether we need to stop depends on values\ncomputed inside the node (a risk score). I want the node to decide at runtime that\na human has to look at this, pause there, and later be resumed with the reviewer's\ndecision available to the node.\n\nWhat's the currently recommended construct for that? I've seen more than one\napproach and I don't want to build on something on its way out.",
+        "ts": "2025-11-04T08:52:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t40",
+    "title": "Exporting traces to our own observability stack",
+    "comments": [
+      {
+        "author": "obs_kaveh",
+        "body": "We standardise on OpenTelemetry \u2014 everything ships to our own collector over\nOTLP and we correlate by trace ID across services. What environment variables or\nconfig do I set so graph execution emits spans to our collector instead of, or in\naddition to, the hosted tracing product?",
+        "ts": "2025-11-04T08:04:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t41",
+    "title": "Two parallel nodes both interrupt \u2014 how do I resume both?",
+    "comments": [
+      {
+        "author": "ludo_ferrer",
+        "body": "Two review nodes run in parallel and each calls interrupt. The run stops with both\npending. `Command(resume=value)` obviously only carries one value, and resuming\ntwice in a row feels wrong \u2014 the second call has to re-enter a graph that's still\nholding an interrupt.\n\nIs there a way to supply both answers in one invocation, and if so how do I know\nwhich value belongs to which pending interrupt?",
+        "ts": "2025-11-04T09:04:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t42",
+    "title": "Aggregator node runs before the slower branch finishes",
+    "comments": [
+      {
+        "author": "ori_flux",
+        "body": "Two branches fan out from A. Branch B is two nodes long, branch C is one node.\nMy aggregator D has edges from both, but it fires as soon as C is done and sees a\npartial result, then fires again later. I want it to run exactly once, after\neverything upstream has finished.",
+        "ts": "2025-11-04T03:08:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t43",
+    "title": "Reseller arrangement for the ANZ market",
+    "comments": [
+      {
+        "author": "partner_lyle",
+        "body": "We're a systems integrator with about 60 consultants across Australia and NZ and\nwe're already delivering LangGraph implementations for three enterprise clients.\nWe'd like to formalise this \u2014 reseller margin, co-marketing, and named technical\ncontact. Who owns partnerships? Happy to sign an NDA first.",
+        "ts": "2025-11-04T07:52:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t44",
+    "title": "Handing control from inside a subgraph back up to the parent",
+    "comments": [
+      {
+        "author": "delacroix_t",
+        "body": "Building a multi-agent setup where each agent is its own compiled graph used as a\nnode in a router graph. When agent A decides agent B should take over, the goto\nresolves inside A's own graph and fails because B isn't a node there. How do I\ntarget a node in the parent?",
+        "ts": "2025-11-04T03:42:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t45",
+    "title": "What does the platform actually need from my repo?",
+    "comments": [
+      {
+        "author": "isobel_dx",
+        "body": "I have a working graph in a normal Python package. Before I try deploying, what's\nthe minimum set of files I need to add, and is there a way to run the server\nlocally first so I'm not debugging through a deploy loop?",
+        "ts": "2025-11-04T05:52:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t46",
+    "title": "Chat history keeps getting clobbered",
+    "comments": [
+      {
+        "author": "nero_ct",
+        "body": "Every node that returns `{\"messages\": [...]}` seems to wipe the history instead\nof adding to it, so by the end I have one message. I'm using a plain TypedDict\nwith `messages: list`.",
+        "ts": "2025-11-04T05:28:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t47",
+    "title": "Adding middleware to an agent",
+    "comments": [
+      {
+        "author": "tavi_ng",
+        "body": "A blog post I read builds an agent with `create_agent` and attaches middleware\nfor summarisation and guardrails \u2014 composable objects with before/after hooks\naround the model call. I can't find `create_agent` or anything called middleware\nin the version I'm pinned to. Is middleware available to me, and if so how do I\nregister one?",
+        "ts": "2025-11-04T08:28:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t48",
+    "title": "Node body executes twice around an interrupt",
+    "comments": [
+      {
+        "author": "elke_vr",
+        "body": "We interrupt for approval inside a node that also charges a card. After the human\napproves, the customer gets charged twice. So the node body is clearly running\nagain from the top on resume rather than continuing where it left off.",
+        "ts": "2025-11-01T11:02:00Z"
+      },
+      {
+        "author": "elke_vr",
+        "body": "To be precise: charge call, then `interrupt(...)`, then return. The charge is\nbefore the interrupt.",
+        "ts": "2025-11-01T11:09:00Z"
+      },
+      {
+        "author": "prasad_kt",
+        "body": "We see double execution too but our interrupt is the first statement in the node,\nnothing before it, and we still get duplicate downstream effects. So \"put side\neffects after the interrupt\" doesn't explain ours.",
+        "ts": "2025-11-01T15:44:00Z"
+      },
+      {
+        "author": "marta_ge",
+        "body": "Are you two on the same version? We had duplicate resumes that turned out to be\nour own retry middleware invoking the graph twice with the same Command. Once we\ndeduped at the API layer it stopped. Nothing to do with the library.",
+        "ts": "2025-11-02T08:20:00Z"
+      },
+      {
+        "author": "prasad_kt",
+        "body": "No middleware here, resume is triggered by a single button press and I've\nconfirmed one HTTP request in the access log. Two tool invocations downstream.",
+        "ts": "2025-11-02T09:55:00Z"
+      },
+      {
+        "author": "elke_vr",
+        "body": "Also can't rule out that our node is non-deterministic between runs \u2014 it reads a\nfeature flag at the top which could have flipped between the pause and the\nresume. Not sure how I'd tell the difference from the outside.",
+        "ts": "2025-11-02T13:31:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t49",
+    "title": "Reusing a graph whose state keys don't line up with mine",
+    "comments": [
+      {
+        "author": "gunnar_lp",
+        "body": "Internal library ships a compiled graph keyed on `payload` / `verdict`. My graph\nis keyed on `document` / `decision`. Dropping theirs in as a node compiles but\nnothing ever flows into it. I'd rather not fork their repo just to rename two\nkeys.",
+        "ts": "2025-11-04T07:04:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t50",
+    "title": "Conditional edge draws every node as a possible target",
+    "comments": [
+      {
+        "author": "hollis_v",
+        "body": "My router function returns one of three node names. The graph runs correctly but\nthe rendered diagram shows an edge from the router to literally every node in the\ngraph, which makes the picture useless for a design review. Is there a way to\ntell the builder which targets are actually possible?",
+        "ts": "2025-11-04T03:19:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t51",
+    "title": "Streamed output arrives all at once behind our gateway",
+    "comments": [
+      {
+        "author": "cyrus_ln",
+        "body": "Locally the stream is smooth. Deployed behind our ingress, the client gets\nnothing for 20 seconds and then the entire response in one burst. Same code, same\ngraph.",
+        "ts": "2025-10-29T16:40:00Z"
+      },
+      {
+        "author": "amaia_ds",
+        "body": "Almost certainly proxy buffering, not the graph. Check whether your ingress\nbuffers responses.",
+        "ts": "2025-10-29T17:12:00Z"
+      },
+      {
+        "author": "cyrus_ln",
+        "body": "Disabled buffering at the ingress. Improved but not fixed \u2014 now it's three\nbursts instead of one. If it were purely the proxy I'd expect it to be smooth.",
+        "ts": "2025-10-30T09:30:00Z"
+      },
+      {
+        "author": "raj_stern",
+        "body": "We had the same three-burst pattern and it was the model provider batching tokens\non their side, nothing to do with LangGraph or our proxy. Ours went away when we\nswitched provider.",
+        "ts": "2025-10-30T13:05:00Z"
+      },
+      {
+        "author": "cyrus_ln",
+        "body": "I'm on the same provider in both environments though, and locally it's smooth.\nThat argues against provider batching being the whole story.",
+        "ts": "2025-10-30T14:22:00Z"
+      },
+      {
+        "author": "amaia_ds",
+        "body": "Are you streaming with the same stream_mode in both? A colleague found they were\naccidentally on values in prod and updates locally, which changes chunk sizes\nenough to look like this.",
+        "ts": "2025-10-31T10:18:00Z"
+      },
+      {
+        "author": "cyrus_ln",
+        "body": "Config is loaded from env in both, and I've now printed it in prod \u2014 same mode.\nStill bursty. I'm out of ideas.",
+        "ts": "2025-10-31T15:44:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t52",
+    "title": "Passing a user_id to every node without threading it through state",
+    "comments": [
+      {
+        "author": "brianna_ot",
+        "body": "Each run is on behalf of one user. Nodes need the user_id and a tenant database\nhandle. Both are fixed for the whole run and neither is state \u2014 nothing mutates\nthem and I don't want them in checkpoints or in the graph's input schema.\n\nWhat's the current way to declare that per-run dependency on the graph and read it\ninside a node? I want to get this right rather than smuggling it through state.",
+        "ts": "2025-11-04T08:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t53",
+    "title": "Updating state and choosing the next node in one go",
+    "comments": [
+      {
+        "author": "renata_qs",
+        "body": "Right now my node returns a state update, and then a separate conditional edge\nfunction reads that update back out of state just to decide where to go. That's\ntwo places to keep in sync for one decision. Can a node say \"here's the update\nAND here's where to go next\"?",
+        "ts": "2025-11-04T03:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t54",
+    "title": "Security review: data processing agreement and audit reports",
+    "comments": [
+      {
+        "author": "compliance_hk",
+        "body": "I'm counsel for a healthcare analytics company. Before our engineering team can\nproceed we need: your current SOC 2 Type II report under NDA, a signed DPA with\nthe standard contractual clauses annex, your subprocessor list, and confirmation\nof data residency options for the EU. Please route to whoever handles vendor\nsecurity review. This is blocking a signed contract.",
+        "ts": "2025-11-04T07:16:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t55",
+    "title": "Skipping a node when the input hasn't changed",
+    "comments": [
+      {
+        "author": "sunniva_k",
+        "body": "We have an embedding node that takes ~8 seconds and is called with identical\ninput constantly during development. Is there a built-in way to memoize a node's\nresult for a while, or do I need to wrap the node body in my own cache?",
+        "ts": "2025-11-04T02:55:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t56",
+    "title": "Setting recursion_limit doesn't seem to do anything",
+    "comments": [
+      {
+        "author": "fitz_dm",
+        "body": "I pass `{\"configurable\": {\"recursion_limit\": 200}}` and I still blow up at the\nsame step count as before. No error about an unknown key, it just ignores me.\nDo I have to set it at compile time instead?",
+        "ts": "2025-11-04T00:44:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t57",
+    "title": "Third week of this and we're done",
+    "comments": [
+      {
+        "author": "d_whitlock",
+        "body": "We've had an open thread about interrupt behaviour for three weeks with no real\nresponse. My team has burned most of a sprint on this. I've been asked to price\nout alternatives and I'm going to recommend we move unless someone senior tells\nme why we shouldn't. I'd rather not \u2014 we like the product \u2014 but I need an actual\ncommitment, not another \"can you share a repro\".",
+        "ts": "2025-11-04T07:28:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t58",
+    "title": "Hiding internal state keys from the graph's return value",
+    "comments": [
+      {
+        "author": "wren_ka",
+        "body": "Our state accumulates scratch data \u2014 retrieved chunks, scores, retry counters.\nCallers of `invoke` get all of it and have to know which keys to ignore. I'd like\nthe graph to declare a narrow input and a narrow output while keeping the wide\ninternal state.",
+        "ts": "2025-11-04T05:04:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t59",
+    "title": "Subgraph has a completely different state schema",
+    "comments": [
+      {
+        "author": "juno_pl",
+        "body": "The subgraph we want to reuse was written by another team. Its state keys have\nnothing in common with ours. Adding the compiled subgraph directly as a node\ndoesn't work because there are no shared channels. Do we have to rewrite one of\nthe schemas?",
+        "ts": "2025-11-04T03:53:00Z"
+      }
+    ]
+  },
+  {
+    "id": "t60",
+    "title": "Simplest possible tool-calling agent",
+    "comments": [
+      {
+        "author": "quill_fm",
+        "body": "I don't need a custom topology yet, just: model, three tools, loop until done.\nWiring the graph by hand feels premature. Is there a prebuilt for this, and can I\ngive it a model by name rather than constructing a client?",
+        "ts": "2025-11-04T05:40:00Z"
+      }
+    ]
+  }
+]
